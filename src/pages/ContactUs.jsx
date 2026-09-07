@@ -14,25 +14,56 @@ export default function ContactUs() {
     setErrorMessage('');
 
     const form = e.target;
-    const formData = new FormData(form);
-    formData.append('access_key', 'ff258bfc-d14d-4f8c-9813-6bacfa2fd1e3');
-    formData.append('from_name', 'ARS PUBLIKA - Faqja e Kontaktit');
+    const rawData = new FormData(form);
+    const clientName = rawData.get('name') || '';
+    const clientEmail = rawData.get('email') || '';
+    const clientSubject = rawData.get('subject') || '';
+    const clientMessage = rawData.get('message') || '';
+
+    // If bot filled honeypot, reject silently
+    if (rawData.get('botcheck')) {
+      setSubmitted(true);
+      setLoading(false);
+      return;
+    }
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: 'service_31nharp',
+          template_id: 'template_vde4xvm',
+          user_id: 'B8pXmMKz0_LrstivF',
+          template_params: {
+            client_name: clientName,
+            name: clientName,
+            from_name: clientName,
+            client_email: clientEmail,
+            email: clientEmail,
+            reply_to: clientEmail,
+            subject: clientSubject,
+            message: clientMessage,
+            sent_at: new Date().toLocaleString(undefined, {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            }),
+          },
+        }),
       });
 
-      const data = await response.json();
-
-      if (data.success) {
+      if (response.ok) {
         setSubmitted(true);
         form.reset();
       } else {
-        setErrorMessage(data.message || t('contactPage.errorMsg'));
+        const errorText = await response.text();
+        console.error('EmailJS Error:', errorText);
+        setErrorMessage(t('contactPage.errorMsg'));
       }
     } catch (err) {
+      console.error('EmailJS Exception:', err);
       setErrorMessage(t('contactPage.errorMsg'));
     } finally {
       setLoading(false);
