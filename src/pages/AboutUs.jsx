@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 
 import besartImg from '../assets/Besart_Emini_Team.png';
+import ajsheImg from '../assets/Ajshe_Beqiri.png';
 import abbadImg from '../assets/Abbad_Ramadani_Team.jpeg';
 import linaImg from '../assets/Lina_Zeqiri_Team.jpeg';
 import ermalImg from '../assets/Ernal_Kamishi_Team.jpeg';
@@ -45,6 +46,20 @@ export default function AboutUs() {
       isPreCroppedCircle: true,
       linkedin: 'https://www.linkedin.com/in/besartemini/',
       highlight: true,
+    },
+    {
+      id: 'ajshe-beqiri',
+      name: t('aboutPage.member6Name'),
+      role: t('aboutPage.member6Role'),
+      badge: t('aboutPage.member6Badge', 'Zv. Kryetare'),
+      desc: t('aboutPage.member6Desc'),
+      initials: 'AB',
+      email: 'ajshebeqiri90@gmail.com',
+      phone: '+389 75 864 440',
+      image: ajsheImg,
+      objectPosition: 'object-center',
+      linkedin: null,
+      highlight: false,
     },
     {
       id: 'ramadan-sali',
@@ -318,7 +333,7 @@ export default function AboutUs() {
       </section>
 
       {/* Key Team & Personnel Section (From Partner Identification Form) */}
-      <section className="py-20 max-w-[1880px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <section className="py-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-4">
             {t('aboutPage.teamHeading')}
@@ -328,7 +343,7 @@ export default function AboutUs() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 xl:gap-6 2xl:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {teamMembers.map((member) => (
             <div
               key={member.id}

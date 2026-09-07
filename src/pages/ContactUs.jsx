@@ -105,10 +105,17 @@ export default function ContactUs() {
                 </div>
                 <div className="flex items-start gap-4">
                   <Phone className="w-5 h-5 text-emerald-400 shrink-0 mt-1" />
-                  <div>
-                    <a href="tel:+38978237813" className="hover:underline text-emerald-100 hover:text-white transition-colors">
-                      +389 78 237 813 (Besart Emini)
-                    </a>
+                  <div className="space-y-1">
+                    <div>
+                      <a href="tel:+38978237813" className="hover:underline text-emerald-100 hover:text-white transition-colors">
+                        +389 78 237 813 (Besart Emini)
+                      </a>
+                    </div>
+                    <div>
+                      <a href="tel:+38975864440" className="hover:underline text-emerald-100 hover:text-white transition-colors">
+                        +389 75 864 440 (Ajshe Beqiri)
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

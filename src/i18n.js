@@ -223,6 +223,12 @@ const resources = {
         member5Desc: 'Drejton rekrutimin e talenteve, zhvillimin e vullnetarëve, koordinimin e stafit dhe prodhimin e formateve kulturore e komunitare në „Mikrofoni“.',
         member5Expertise: 'Ekspertizë: Burime Njerëzore & Koordinim',
 
+        member6Name: 'Ajshe Beqiri',
+        member6Badge: 'Zv. Kryetare',
+        member6Role: 'Zëvendëskryetare e Shoqatës',
+        member6Desc: 'Koordinon veprimtarinë e shoqatës, menaxhimin administrativ, mbrojtjen e të dhënave personale dhe bashkëdrejtimin e projekteve arsimore e rinore.',
+        member6Expertise: 'Ekspertizë: Udhëheqje & Administrim',
+
         flagshipTitle: 'Projekte & Nisma Kryesore',
         flagshipSubtitle: 'Pikat kyçe që përcaktojnë veprimtarinë tonë aktuale dhe bashkëpunimin me BE-në.',
         
@@ -475,6 +481,12 @@ const resources = {
         member5Desc: 'Раководи со регрутацијата, координацијата на волонтери, развојот на човечки ресурси и културно-медиумските активности на „Микрофони“.',
         member5Expertise: 'Експертиза: Човечки Ресурси & Координација',
 
+        member6Name: 'Ајше Беќири',
+        member6Badge: 'Зам. Претседател',
+        member6Role: 'Заменик Претседател на здружението',
+        member6Desc: 'Ги координира активностите на здружението, административното раководење, заштитата на личните податоци и спроведувањето на младинските проекти.',
+        member6Expertise: 'Експертиза: Раководење & Администрација',
+
         flagshipTitle: 'Клучни Проекти и Иницијативи',
         flagshipSubtitle: 'Програми кои ја отсликуваат нашата тековна работа и европска посветеност.',
         
@@ -726,6 +738,12 @@ const resources = {
         member5Role: 'HR - Head of Human Resources',
         member5Desc: 'Directs human resources, team talent development, youth volunteer engagement, and cultural project coordination at "Mikrofoni".',
         member5Expertise: 'Expertise: Human Resources & Coordination',
+
+        member6Name: 'Ajshe Beqiri',
+        member6Badge: 'Vice President',
+        member6Role: 'Vice President of the Organization',
+        member6Desc: 'Coordinates organizational governance, administrative management, personal data compliance, and co-direction of youth and educational programs.',
+        member6Expertise: 'Expertise: Governance & Administration',
 
         flagshipTitle: 'Flagship Projects & Initiatives',
         flagshipSubtitle: 'Key highlights showcasing our active community programs and European partnerships.',
