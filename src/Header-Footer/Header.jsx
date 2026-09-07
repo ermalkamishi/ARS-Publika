@@ -14,6 +14,7 @@ export default function Header() {
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
 
   const langRef = useRef(null);
+  const mobileLangRef = useRef(null);
   const projectsRef = useRef(null);
 
   const languages = [
@@ -28,7 +29,10 @@ export default function Header() {
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(event) {
-      if (langRef.current && !langRef.current.contains(event.target)) {
+      if (
+        langRef.current && !langRef.current.contains(event.target) &&
+        mobileLangRef.current && !mobileLangRef.current.contains(event.target)
+      ) {
         setLangOpen(false);
       }
       if (projectsRef.current && !projectsRef.current.contains(event.target)) {
@@ -222,190 +226,221 @@ export default function Header() {
           </div>
 
           {/* Mobile Header Controls */}
-          <div className="flex lg:hidden items-center gap-3">
+          <div className="flex lg:hidden items-center gap-2.5">
             {/* Language Pill on Mobile */}
-            <button
-              type="button"
-              onClick={() => setLangOpen(!langOpen)}
-              className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-stone-100 text-stone-700 border border-stone-200"
-            >
-              <Globe className="w-3 h-3 text-emerald-700" />
-              <span>{currentLang.label}</span>
-            </button>
+            <div ref={mobileLangRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setLangOpen(!langOpen)}
+                className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200/80 border border-stone-200 transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5 text-emerald-700" />
+                <span>{currentLang.label}</span>
+              </button>
 
-            {/* Mobile Menu Button */}
+              {langOpen && (
+                <div className="absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-lg border border-stone-100 py-1.5 z-50">
+                  {languages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => changeLanguage(lang.code)}
+                      className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-emerald-50 hover:text-emerald-900 transition-colors ${
+                        activeLangCode === lang.code
+                          ? 'font-bold text-emerald-700 bg-emerald-50/70'
+                          : 'text-stone-700'
+                      }`}
+                    >
+                      <span>{lang.full}</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 font-mono">
+                        {lang.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Menu Hamburger Button */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-stone-700 hover:bg-stone-100 transition-colors"
-              aria-label="Toggle Menu"
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 rounded-lg text-stone-700 hover:bg-stone-100 active:bg-stone-200 transition-colors"
+              aria-label="Open Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6" />
             </button>
           </div>
 
         </div>
       </div>
 
-      {/* Mobile Language Dropdown Modal */}
-      {langOpen && (
-        <div className="lg:hidden px-4 pb-3 border-b border-stone-100 bg-white">
-          <div className="flex items-center justify-around py-2 bg-stone-50 rounded-lg">
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                type="button"
-                onClick={() => changeLanguage(lang.code)}
-                className={`px-3 py-1.5 text-xs rounded-md font-medium transition-colors ${
-                  i18n.language === lang.code
-                    ? 'bg-emerald-700 text-white font-semibold shadow-xs'
-                    : 'text-stone-700 hover:bg-stone-200'
-                }`}
-              >
-                {lang.full} ({lang.label})
-              </button>
-            ))}
+      {/* Mobile Slide-Over Backdrop */}
+      <div
+        className={`fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-50 transition-opacity duration-300 lg:hidden ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => setMobileMenuOpen(false)}
+        aria-hidden="true"
+      />
+
+      {/* Mobile Slide-Over Drawer from Left */}
+      <div
+        className={`fixed inset-y-0 left-0 w-72 sm:w-80 bg-white z-50 shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out lg:hidden ${
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Drawer Header: Close Button & Brand */}
+        <div className="flex items-center justify-between px-6 py-5 border-b border-stone-100">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-1.5 -ml-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-100 transition-colors"
+              aria-label="Close menu"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
+              <img src={logo} alt="ARS Publika" className="h-8 w-auto object-contain" />
+              <span className="font-extrabold text-base text-stone-900 tracking-tight">ARS PUBLIKA</span>
+            </Link>
           </div>
         </div>
-      )}
 
-      {/* Mobile Drawer Menu & Backdrop */}
-      {mobileMenuOpen && (
-        <>
-          {/* Backdrop Overlay */}
-          <div
-            className="fixed inset-0 top-20 bg-stone-900/40 backdrop-blur-xs z-40 lg:hidden"
+        {/* Drawer Nav Links (Clean, elegant vertical list) */}
+        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+          <NavLink
+            to="/"
             onClick={() => setMobileMenuOpen(false)}
-          />
+            className={({ isActive }) =>
+              `block text-base font-semibold transition-colors ${
+                isActive ? 'text-emerald-700' : 'text-stone-700 hover:text-emerald-700'
+              }`
+            }
+          >
+            {t('nav.home')}
+          </NavLink>
 
-          {/* Drawer Menu */}
-          <div className="relative z-50 lg:hidden border-t border-stone-100 bg-white px-5 pt-5 pb-8 space-y-4 shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto">
-            
-            {/* Quick Language Switcher Bar on Mobile */}
-            <div className="flex items-center justify-between p-1.5 bg-stone-100 rounded-xl mb-4 border border-stone-200">
-              <span className="text-xs font-semibold text-stone-500 pl-2">Gjuha:</span>
-              <div className="flex items-center gap-1">
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    type="button"
-                    onClick={() => changeLanguage(lang.code)}
-                    className={`px-3 py-1.5 text-xs rounded-lg font-bold transition-all ${
-                      activeLangCode === lang.code
-                        ? 'bg-emerald-700 text-white shadow-xs'
-                        : 'text-stone-600 hover:text-stone-900 active:bg-stone-200'
-                    }`}
-                  >
-                    {lang.label}
-                  </button>
-                ))}
-              </div>
+          <NavLink
+            to="/about-us"
+            onClick={() => setMobileMenuOpen(false)}
+            className={({ isActive }) =>
+              `block text-base font-semibold transition-colors ${
+                isActive ? 'text-emerald-700' : 'text-stone-700 hover:text-emerald-700'
+              }`
+            }
+          >
+            {t('nav.aboutUs')}
+          </NavLink>
+
+          {/* Projects Collapsible Submenu */}
+          <div>
+            <div className="flex items-center justify-between">
+              <Link
+                to="/events"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`text-base font-semibold transition-colors ${
+                  isProjectsActive ? 'text-emerald-700' : 'text-stone-700 hover:text-emerald-700'
+                }`}
+              >
+                {t('nav.events')}
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
+                className="p-1.5 text-stone-400 hover:text-emerald-700 transition-colors"
+                aria-label="Toggle projects list"
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    mobileProjectsOpen ? 'rotate-180 text-emerald-700' : 'text-stone-400'
+                  }`}
+                />
+              </button>
             </div>
 
-            <NavLink
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className={({ isActive }) =>
-                `block py-3 px-3 rounded-xl font-medium text-base transition-colors ${
-                  isActive ? 'bg-emerald-50 text-emerald-800 font-semibold' : 'text-stone-700 active:bg-stone-100'
-                }`
-              }
-            >
-              {t('nav.home')}
-            </NavLink>
-
-            <NavLink
-              to="/about-us"
-              onClick={() => setMobileMenuOpen(false)}
-              className={({ isActive }) =>
-                `block py-3 px-3 rounded-xl font-medium text-base transition-colors ${
-                  isActive ? 'bg-emerald-50 text-emerald-800 font-semibold' : 'text-stone-700 active:bg-stone-100'
-                }`
-              }
-            >
-              {t('nav.aboutUs')}
-            </NavLink>
-
-            {/* Projects Submenu on Mobile */}
-            <div className="rounded-xl border border-stone-200/80 overflow-hidden bg-stone-50/50">
-              <div className="flex items-center justify-between w-full p-3 text-stone-800 font-medium text-base">
+            {mobileProjectsOpen && (
+              <div className="mt-3 ml-2 pl-3 border-l-2 border-emerald-200 space-y-2.5 py-1">
                 <Link
                   to="/events"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 flex-1 text-stone-800 hover:text-emerald-700 active:text-emerald-800"
+                  className="block text-sm font-medium text-stone-600 hover:text-emerald-800 transition-colors"
                 >
-                  <Globe2 className="w-4 h-4 text-emerald-700" />
-                  <span>{t('nav.events')}</span>
+                  {t('nav.allProjects')}
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
-                  className="p-1 text-stone-500 hover:text-emerald-700 cursor-pointer"
-                  aria-label="Toggle projects submenu"
+                <Link
+                  to="/events?kategoria=vendore"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-sm font-medium text-stone-600 hover:text-emerald-800 transition-colors"
                 >
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      mobileProjectsOpen ? 'rotate-180 text-emerald-700' : 'text-stone-500'
-                    }`}
-                  />
-                </button>
+                  {t('nav.localProjects')}
+                </Link>
+                <Link
+                  to="/events?kategoria=nderkombtare"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-sm font-medium text-stone-600 hover:text-emerald-800 transition-colors"
+                >
+                  {t('nav.intlProjects')}
+                </Link>
               </div>
+            )}
+          </div>
 
-              {mobileProjectsOpen && (
-                <div className="px-3 pb-3 space-y-1.5 border-t border-stone-200/60 pt-2 bg-white">
-                  <Link
-                    to="/events"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 active:bg-emerald-100"
-                  >
-                    <Layers className="w-4 h-4 text-emerald-600" />
-                    <span>{t('nav.allProjects')}</span>
-                  </Link>
-                  <Link
-                    to="/events?kategoria=vendore"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 active:bg-emerald-100"
-                  >
-                    <Building2 className="w-4 h-4 text-emerald-600" />
-                    <span>{t('nav.localProjects')}</span>
-                  </Link>
-                  <Link
-                    to="/events?kategoria=nderkombtare"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 active:bg-emerald-100"
-                  >
-                    <Globe2 className="w-4 h-4 text-emerald-600" />
-                    <span>{t('nav.intlProjects')}</span>
-                  </Link>
-                </div>
-              )}
-            </div>
+          <NavLink
+            to="/official-documents"
+            onClick={() => setMobileMenuOpen(false)}
+            className={({ isActive }) =>
+              `block text-base font-semibold transition-colors ${
+                isActive ? 'text-emerald-700' : 'text-stone-700 hover:text-emerald-700'
+              }`
+            }
+          >
+            {t('nav.officialDocuments')}
+          </NavLink>
 
-            <NavLink
-              to="/official-documents"
-              onClick={() => setMobileMenuOpen(false)}
-              className={({ isActive }) =>
-                `block py-3 px-3 rounded-xl font-medium text-base transition-colors ${
-                  isActive ? 'bg-emerald-50 text-emerald-800 font-semibold' : 'text-stone-700 active:bg-stone-100'
-                }`
-              }
-            >
-              {t('nav.officialDocuments')}
-            </NavLink>
+          <NavLink
+            to="/contact-us"
+            onClick={() => setMobileMenuOpen(false)}
+            className={({ isActive }) =>
+              `block text-base font-semibold transition-colors ${
+                isActive ? 'text-emerald-700' : 'text-stone-700 hover:text-emerald-700'
+              }`
+            }
+          >
+            {t('nav.contactUs')}
+          </NavLink>
+        </div>
 
-            {/* Mobile Contact Us Button */}
-            <div className="pt-3">
-              <Link
-                to="/contact-us"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center py-3.5 rounded-full text-base font-semibold text-white bg-emerald-700 hover:bg-emerald-800 active:scale-98 shadow-md transition-all"
-              >
-                {t('nav.contactUs')}
-              </Link>
+        {/* Drawer Footer: Language Selector & NGO badge */}
+        <div className="p-6 border-t border-stone-100 bg-stone-50/70 space-y-4">
+          <div>
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-2">
+              Gjuha / Language
+            </span>
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-white rounded-xl border border-stone-200 shadow-2xs">
+              {languages.map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => changeLanguage(lang.code)}
+                  className={`py-2 text-xs font-bold rounded-lg transition-all text-center ${
+                    activeLangCode === lang.code
+                      ? 'bg-emerald-800 text-white shadow-xs'
+                      : 'text-stone-600 hover:text-stone-900 active:bg-stone-100'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
             </div>
           </div>
-        </>
-      )}
+
+          <div className="text-[11px] text-stone-600 text-center font-medium">
+            ARS PUBLIKA • OJQ
+          </div>
+        </div>
+      </div>
     </header>
   );
 }
