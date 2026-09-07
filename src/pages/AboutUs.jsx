@@ -120,7 +120,7 @@ export default function AboutUs() {
           <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:28px_28px] opacity-15" />
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-8 sm:pb-6">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-12 sm:pb-16">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight sm:leading-tight mb-6 text-white drop-shadow-sm">
             {t('aboutPage.title')}
           </h1>
@@ -132,46 +132,46 @@ export default function AboutUs() {
       </section>
 
       {/* Identity Metric Cards */}
-      <section className="relative -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <section className="relative -mt-8 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-md flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <Calendar className="w-6 h-6" />
+          <div className="bg-white p-3.5 sm:p-5 lg:p-6 rounded-2xl border border-stone-200/80 shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 transition-transform hover:-translate-y-0.5">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100/90 text-emerald-800 flex items-center justify-center shrink-0 shadow-2xs">
+              <Calendar className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="text-xs text-stone-500 font-medium">{t('aboutPage.statFounded')}</div>
-              <div className="text-sm sm:text-base font-bold text-stone-900">11.11.2019</div>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-md flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <MapPin className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="text-xs text-stone-500 font-medium">{t('aboutPage.statHQ')}</div>
-              <div className="text-sm sm:text-base font-bold text-stone-900">{t('aboutPage.statHQVal')}</div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] sm:text-xs text-stone-500 font-medium leading-tight mb-0.5">{t('aboutPage.statFounded')}</div>
+              <div className="text-xs sm:text-sm lg:text-base font-bold text-stone-900 leading-snug">11.11.2019</div>
             </div>
           </div>
 
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-md flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6" />
+          <div className="bg-white p-3.5 sm:p-5 lg:p-6 rounded-2xl border border-stone-200/80 shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 transition-transform hover:-translate-y-0.5">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100/90 text-emerald-800 flex items-center justify-center shrink-0 shadow-2xs">
+              <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="text-xs text-stone-500 font-medium">{t('aboutPage.statType')}</div>
-              <div className="text-sm sm:text-base font-bold text-stone-900">{t('aboutPage.statTypeVal')}</div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] sm:text-xs text-stone-500 font-medium leading-tight mb-0.5">{t('aboutPage.statHQ')}</div>
+              <div className="text-xs sm:text-sm lg:text-base font-bold text-stone-900 leading-snug">{t('aboutPage.statHQVal')}</div>
             </div>
           </div>
 
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-md flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <Award className="w-6 h-6" />
+          <div className="bg-white p-3.5 sm:p-5 lg:p-6 rounded-2xl border border-stone-200/80 shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 transition-transform hover:-translate-y-0.5">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100/90 text-emerald-800 flex items-center justify-center shrink-0 shadow-2xs">
+              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="text-xs text-stone-500 font-medium">{t('aboutPage.statOID')}</div>
-              <div className="text-sm sm:text-base font-bold text-emerald-800 font-mono">{t('aboutPage.statOIDVal')}</div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] sm:text-xs text-stone-500 font-medium leading-tight mb-0.5">{t('aboutPage.statType')}</div>
+              <div className="text-xs sm:text-sm lg:text-base font-bold text-stone-900 leading-snug break-words">{t('aboutPage.statTypeVal')}</div>
+            </div>
+          </div>
+
+          <div className="bg-white p-3.5 sm:p-5 lg:p-6 rounded-2xl border border-stone-200/80 shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 transition-transform hover:-translate-y-0.5">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100/90 text-emerald-800 flex items-center justify-center shrink-0 shadow-2xs">
+              <Award className="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] sm:text-xs text-stone-500 font-medium leading-tight mb-0.5">{t('aboutPage.statOID')}</div>
+              <div className="text-xs sm:text-sm lg:text-base font-bold text-emerald-800 font-mono leading-snug tracking-tight">{t('aboutPage.statOIDVal')}</div>
             </div>
           </div>
 
