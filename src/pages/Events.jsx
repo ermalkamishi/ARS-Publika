@@ -9,7 +9,6 @@ import {
   ExternalLink,
   Search,
   ShieldCheck,
-  Camera,
   X,
   Mail,
   ArrowRight,
@@ -437,17 +436,7 @@ export default function Events() {
 
         {/* Continuous Photo Showcase Marquee (hidden when searching for cleaner UX) */}
         {!searchQuery.trim() && (
-          <div className="mb-14 -mx-4 sm:-mx-6 lg:-mx-8">
-            <div className="text-center mb-4">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-800 bg-emerald-100/70 border border-emerald-200/80 px-3.5 py-1 rounded-full shadow-2xs">
-                <Camera className="w-3.5 h-3.5 text-emerald-700" />
-                <span>{t('eventsPage.sliderBadge')}</span>
-              </div>
-              <p className="text-xs text-stone-500 mt-1">
-                {t('eventsPage.sliderSub')}
-              </p>
-            </div>
-
+          <div className="mb-12 -mx-4 sm:-mx-6 lg:-mx-8">
             <div className="relative w-full overflow-hidden py-2">
               {/* Left and Right edge fade gradients */}
               <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-stone-50 via-stone-50/80 to-transparent z-10" />

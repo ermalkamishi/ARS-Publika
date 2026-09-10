@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Globe, Menu, X, Building2, Globe2, Layers, Home, Users, FileText, Send, ArrowRight } from 'lucide-react';
+import { ChevronDown, Globe, Menu, X, Building2, Globe2, Layers, Send, ArrowRight } from 'lucide-react';
 import logo from '../assets/ARS_Publika.png';
 
 export default function Header() {
@@ -325,27 +325,14 @@ export default function Header() {
                       to="/"
                       onClick={() => setMobileMenuOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
+                        `flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
                           isActive
                             ? 'bg-emerald-100/90 text-emerald-950 font-bold'
                             : 'text-stone-700 hover:bg-stone-100 hover:text-emerald-800'
                         }`
                       }
                     >
-                      {({ isActive }) => (
-                        <>
-                          <div
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                              isActive
-                                ? 'bg-emerald-700 text-white shadow-2xs'
-                                : 'bg-emerald-50 text-emerald-700'
-                            }`}
-                          >
-                            <Home className="w-4 h-4" />
-                          </div>
-                          <span>{t('nav.home')}</span>
-                        </>
-                      )}
+                      {t('nav.home')}
                     </NavLink>
 
                     {/* About Us */}
@@ -353,33 +340,20 @@ export default function Header() {
                       to="/about-us"
                       onClick={() => setMobileMenuOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
+                        `flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
                           isActive
                             ? 'bg-emerald-100/90 text-emerald-950 font-bold'
                             : 'text-stone-700 hover:bg-stone-100 hover:text-emerald-800'
                         }`
                       }
                     >
-                      {({ isActive }) => (
-                        <>
-                          <div
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                              isActive
-                                ? 'bg-emerald-700 text-white shadow-2xs'
-                                : 'bg-emerald-50 text-emerald-700'
-                            }`}
-                          >
-                            <Users className="w-4 h-4" />
-                          </div>
-                          <span>{t('nav.aboutUs')}</span>
-                        </>
-                      )}
+                      {t('nav.aboutUs')}
                     </NavLink>
 
                     {/* Projects (Collapsible) */}
                     <div className="rounded-2xl transition-all">
                       <div
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
+                        className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
                           isProjectsActive
                             ? 'bg-emerald-100/90 text-emerald-950 font-bold'
                             : 'text-stone-700 hover:bg-stone-100 hover:text-emerald-800'
@@ -388,18 +362,9 @@ export default function Header() {
                         <Link
                           to="/events"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center gap-3 flex-1"
+                          className="flex-1"
                         >
-                          <div
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                              isProjectsActive
-                                ? 'bg-emerald-700 text-white shadow-2xs'
-                                : 'bg-emerald-50 text-emerald-700'
-                            }`}
-                          >
-                            <Layers className="w-4 h-4" />
-                          </div>
-                          <span>{t('nav.events')}</span>
+                          {t('nav.events')}
                         </Link>
                         <button
                           type="button"
@@ -416,30 +381,27 @@ export default function Header() {
                       </div>
 
                       {mobileProjectsOpen && (
-                        <div className="mt-1.5 ml-5 pl-4 border-l-2 border-emerald-200 space-y-1 py-1">
+                        <div className="mt-1.5 ml-4 pl-3 border-l-2 border-emerald-200 space-y-1 py-1">
                           <Link
                             to="/events"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center gap-2 py-2 px-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors"
+                            className="block py-2 px-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors"
                           >
-                            <Layers className="w-3.5 h-3.5 text-emerald-600" />
-                            <span>{t('nav.allProjects')}</span>
+                            {t('nav.allProjects')}
                           </Link>
                           <Link
                             to="/events?kategoria=vendore"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center gap-2 py-2 px-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors"
+                            className="block py-2 px-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors"
                           >
-                            <Building2 className="w-3.5 h-3.5 text-emerald-600" />
-                            <span>{t('nav.localProjects')}</span>
+                            {t('nav.localProjects')}
                           </Link>
                           <Link
                             to="/events?kategoria=nderkombtare"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center gap-2 py-2 px-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors"
+                            className="block py-2 px-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors"
                           >
-                            <Globe2 className="w-3.5 h-3.5 text-emerald-600" />
-                            <span>{t('nav.intlProjects')}</span>
+                            {t('nav.intlProjects')}
                           </Link>
                         </div>
                       )}
@@ -450,27 +412,14 @@ export default function Header() {
                       to="/official-documents"
                       onClick={() => setMobileMenuOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
+                        `flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
                           isActive
                             ? 'bg-emerald-100/90 text-emerald-950 font-bold'
                             : 'text-stone-700 hover:bg-stone-100 hover:text-emerald-800'
                         }`
                       }
                     >
-                      {({ isActive }) => (
-                        <>
-                          <div
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                              isActive
-                                ? 'bg-emerald-700 text-white shadow-2xs'
-                                : 'bg-emerald-50 text-emerald-700'
-                            }`}
-                          >
-                            <FileText className="w-4 h-4" />
-                          </div>
-                          <span>{t('nav.officialDocuments')}</span>
-                        </>
-                      )}
+                      {t('nav.officialDocuments')}
                     </NavLink>
                   </div>
 

@@ -5,10 +5,7 @@ import {
   ArrowRight,
   Globe2,
   GraduationCap,
-  Leaf,
-  Mic,
   Users,
-  Award,
   ShieldCheck,
   CheckCircle2,
   ChevronRight,
@@ -49,6 +46,7 @@ import erasmusLogo from '../assets/Erasmus.webp';
 import healthyAndYoungLogo from '../assets/HealthyandYoung.png';
 import ecoVoiceLogo from '../assets/EcoVoice.png';
 import cities4YouthImg from '../assets/cities4youth.png';
+import educationImg from '../assets/Education.jpg';
 
 // Animated count-up component triggered on viewport intersection
 function CounterNumber({ target, suffix = '+', duration = 2000 }) {
@@ -147,36 +145,28 @@ export default function Home() {
   // 4 Core Action Pillars
   const pillars = [
     {
-      icon: GraduationCap,
-      tag: t('home.pillar1Tag'),
+      image: educationImg,
       title: t('home.pillar1Title'),
       desc: t('home.pillar1Desc'),
       link: '/events',
-      accent: 'emerald',
     },
     {
-      icon: Leaf,
-      tag: t('home.pillar2Tag'),
+      image: ecoVoiceLogo,
       title: t('home.pillar2Title'),
       desc: t('home.pillar2Desc'),
       link: '/events?kategoria=vendore',
-      accent: 'emerald',
     },
     {
-      icon: Mic,
-      tag: t('home.pillar3Tag'),
+      image: mikrofoniLogo,
       title: t('home.pillar3Title'),
       desc: t('home.pillar3Desc'),
       link: '/events?kategoria=vendore',
-      accent: 'emerald',
     },
     {
-      icon: Globe2,
-      tag: t('home.pillar4Tag'),
+      image: erasmusLogo,
       title: t('home.pillar4Title'),
       desc: t('home.pillar4Desc'),
       link: '/events?kategoria=nderkombtare',
-      accent: 'emerald',
     },
   ];
 
@@ -363,9 +353,6 @@ export default function Home() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-stone-200/60">
             {/* Stat 1 */}
             <div className="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
-                <Award className="w-5 h-5" />
-              </div>
               <span className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
                 <CounterNumber target={20} suffix="+" duration={1800} />
               </span>
@@ -379,9 +366,6 @@ export default function Home() {
 
             {/* Stat 2 */}
             <div className="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
-                <Users className="w-5 h-5" />
-              </div>
               <span className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
                 <CounterNumber target={1500} suffix="+" duration={2200} />
               </span>
@@ -395,9 +379,6 @@ export default function Home() {
 
             {/* Stat 3 */}
             <div className="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
-                <Globe2 className="w-5 h-5" />
-              </div>
               <span className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
                 <CounterNumber target={8} suffix="+" duration={1600} />
               </span>
@@ -411,9 +392,6 @@ export default function Home() {
 
             {/* Stat 4 */}
             <div className="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
               <span className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
                 <CounterNumber target={5} suffix="+" duration={1400} />
               </span>
@@ -516,9 +494,6 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase mb-3">
-              <span>{t('home.pillarsBadge')}</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight">
               {t('home.pillarsTitle')}
             </h2>
@@ -529,23 +504,22 @@ export default function Home() {
 
           {/* 4 Pillars Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200/80 shadow-xs hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    {/* Icon & Tag */}
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">
-                        {item.tag}
-                      </span>
+            {pillars.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200/80 shadow-xs hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Circle Image */}
+                  <div className="mb-5">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden shadow-xs border border-stone-200/90 bg-white flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
+                  </div>
 
                     <h3 className="text-base sm:text-lg font-bold text-stone-900 mb-2.5 leading-snug group-hover:text-emerald-700 transition-colors">
                       {item.title}
@@ -565,8 +539,7 @@ export default function Home() {
                     </Link>
                   </div>
                 </div>
-              );
-            })}
+              ))}
           </div>
         </div>
       </section>
@@ -576,9 +549,6 @@ export default function Home() {
         {/* Gallery Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase mb-3">
-              <span>{t('home.galleryBadge')}</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight">
               {t('home.galleryTitle')}
             </h2>

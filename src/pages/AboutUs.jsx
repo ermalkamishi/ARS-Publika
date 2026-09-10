@@ -20,6 +20,15 @@ import {
   User,
   HeartHandshake,
   Compass,
+  Palette,
+  Landmark,
+  MessageSquareQuote,
+  Megaphone,
+  Lightbulb,
+  Sparkles,
+  Leaf,
+  Droplets,
+  Layers,
 } from 'lucide-react';
 
 import besartImg from '../assets/Besart_Emini_Team.png';
@@ -228,101 +237,187 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Core Values & Guiding Principles */}
-      <section className="py-20 bg-stone-100/70 border-y border-stone-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Interactive Civic Atomic Orbital Showcase (White Background, Compact & Flanked Texts) */}
+      <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20 border-y border-stone-200/80 select-none">
+        {/* Subtle Ambient Radial Glow & Dot-Matrix Background on White */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.06),transparent_65%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
+
+        {/* Outer Viewport Container with Left, Center Atom, and Right layout */}
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase mb-3">
-              <HeartHandshake className="w-3.5 h-3.5" />
-              <span>{t('aboutPage.valuesBadge')}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-4">
-              {t('aboutPage.valuesTitle')}
-            </h2>
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              {t('aboutPage.valuesSubtitle')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             
-            {/* Value 1: Inclusion & Social Equity */}
-            <div className="bg-white p-6 sm:p-7 rounded-2xl border border-stone-200 shadow-xs hover:border-emerald-600/50 hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                    <HeartHandshake className="w-6 h-6" />
-                  </div>
-                  <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">
-                    {t('aboutPage.val1Tag')}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
-                  {t('aboutPage.val1Title')}
-                </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  {t('aboutPage.val1Desc')}
+            {/* Left Flank: 3 Subject Cards on Desktop (Left Aligned) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col gap-6 text-left">
+              {/* Youth Voice */}
+              <div className="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all shadow-2xs group">
+                <h4 className="text-sm font-bold text-stone-900 group-hover:text-emerald-800 transition-colors">
+                  {t('aboutPage.orbitBadge4', 'Zëri Rinor')}
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  {t('aboutPage.orbitDesc4')}
+                </p>
+              </div>
+
+              {/* Social Innovation */}
+              <div className="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all shadow-2xs group">
+                <h4 className="text-sm font-bold text-stone-900 group-hover:text-emerald-800 transition-colors">
+                  {t('aboutPage.orbitBadge6', 'Inovacioni Shoqëror')}
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  {t('aboutPage.orbitDesc6')}
+                </p>
+              </div>
+
+              {/* Critical Thinking */}
+              <div className="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all shadow-2xs group">
+                <h4 className="text-sm font-bold text-stone-900 group-hover:text-emerald-800 transition-colors">
+                  {t('aboutPage.orbitBadge5', 'Mendimi Kritik')}
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  {t('aboutPage.orbitDesc5')}
                 </p>
               </div>
             </div>
 
-            {/* Value 2: Hands-on / Experiential Learning */}
-            <div className="bg-white p-6 sm:p-7 rounded-2xl border border-stone-200 shadow-xs hover:border-emerald-600/50 hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                    <Compass className="w-6 h-6" />
+            {/* Center: The Compact Atomic Revolving Globe (Continuous Non-Stop Motion) */}
+            <div className="lg:col-span-6 flex items-center justify-center">
+              <div className="relative w-full max-w-[270px] sm:max-w-[320px] md:max-w-[360px] aspect-square flex items-center justify-center">
+                
+                {/* Concentric Ring 3 (Outer Atomic Track) */}
+                <div className="absolute w-[88%] h-[88%] rounded-full border border-emerald-500/25 pointer-events-none" />
+
+                {/* Concentric Ring 2 (Middle Orbit with 3 Revolving Particle Nodes) */}
+                <div className="absolute w-[64%] h-[64%] rounded-full border border-emerald-500/35 border-dashed animate-atom-orbit-reverse pointer-events-none">
+                  {/* Particle Node 1: Leaf (Slightly Bigger) */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md border-2 border-white">
+                    <div className="animate-atom-counter-reverse">
+                      <Leaf className="w-4 h-4 text-white" />
+                    </div>
                   </div>
-                  <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">
-                    {t('aboutPage.val2Tag')}
-                  </span>
+                  {/* Particle Node 2: Droplet (Slightly Bigger) */}
+                  <div className="absolute bottom-[25%] right-[6.7%] translate-x-1/2 translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md border-2 border-white">
+                    <div className="animate-atom-counter-reverse">
+                      <Droplets className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
+                  {/* Particle Node 3: Layers (Slightly Bigger) */}
+                  <div className="absolute bottom-[25%] left-[6.7%] -translate-x-1/2 translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md border-2 border-white">
+                    <div className="animate-atom-counter-reverse">
+                      <Layers className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
-                  {t('aboutPage.val2Title')}
-                </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  {t('aboutPage.val2Desc')}
-                </p>
+
+                {/* Concentric Ring 1 (Inner Atomic Orbit) */}
+                <div className="absolute w-[40%] h-[40%] rounded-full border border-emerald-500/40 pointer-events-none" />
+
+                {/* Central Atomic Nucleus (Globe Icon in Glowing Core Orb) */}
+                <div className="relative z-20 flex flex-col items-center justify-center animate-float-slow group cursor-pointer">
+                  {/* Pulsing Aura */}
+                  <div className="absolute w-18 h-18 sm:w-22 sm:h-22 rounded-full bg-emerald-400/25 blur-lg animate-pulse-ring pointer-events-none" />
+
+                  {/* Central Glowing Core Orb with Globe Icon */}
+                  <div className="relative w-13 h-13 sm:w-16 sm:h-16 md:w-17 md:h-17 rounded-full bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.4)] border-2 border-white transition-transform duration-300 hover:scale-108 active:scale-95">
+                    <Globe2 className="w-6 h-6 sm:w-8 sm:h-8 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-110" />
+                  </div>
+
+                  {/* Ground Shadow Ellipse on White */}
+                  <div className="w-18 sm:w-24 md:w-28 h-2.5 bg-emerald-950/15 rounded-[100%] blur-sm mt-2.5 transition-all duration-300 group-hover:scale-90 opacity-70" />
+                </div>
+
+                {/* Outer Orbit Revolving Ring: 6 Contextual Pills (Text Only, No Left Icons, Does Not Pause on Hover) */}
+                <div className="absolute w-[88%] h-[88%] rounded-full animate-atom-orbit pointer-events-none">
+                  
+                  {/* 1. Top (0°): Arti & Kultura */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+                    <div className="animate-atom-counter">
+                      <div className="backdrop-blur-md bg-white/95 hover:bg-emerald-50/90 border border-stone-200/90 hover:border-emerald-500/70 text-stone-800 hover:text-emerald-900 px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:shadow-lg hover:shadow-emerald-500/15 transition-all duration-300 hover:scale-105 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                        {t('aboutPage.orbitBadge1', 'Arti & Kultura')}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. Top-Right (60°): Hapësira Publike */}
+                  <div className="absolute top-[25%] right-[6.7%] translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+                    <div className="animate-atom-counter">
+                      <div className="backdrop-blur-md bg-white/95 hover:bg-emerald-50/90 border border-stone-200/90 hover:border-emerald-500/70 text-stone-800 hover:text-emerald-900 px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:shadow-lg hover:shadow-emerald-500/15 transition-all duration-300 hover:scale-105 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                        {t('aboutPage.orbitBadge2', 'Hapësira Publike')}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3. Bottom-Right (120°): Dialogu Qytetar */}
+                  <div className="absolute bottom-[25%] right-[6.7%] translate-x-1/2 translate-y-1/2 pointer-events-auto">
+                    <div className="animate-atom-counter">
+                      <div className="backdrop-blur-md bg-white/95 hover:bg-emerald-50/90 border border-stone-200/90 hover:border-emerald-500/70 text-stone-800 hover:text-emerald-900 px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:shadow-lg hover:shadow-emerald-500/15 transition-all duration-300 hover:scale-105 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                        {t('aboutPage.orbitBadge3', 'Dialogu Qytetar')}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 4. Bottom (180°): Zëri Rinor */}
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-auto">
+                    <div className="animate-atom-counter">
+                      <div className="backdrop-blur-md bg-white/95 hover:bg-emerald-50/90 border border-stone-200/90 hover:border-emerald-500/70 text-stone-800 hover:text-emerald-900 px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:shadow-lg hover:shadow-emerald-500/15 transition-all duration-300 hover:scale-105 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                        {t('aboutPage.orbitBadge4', 'Zëri Rinor')}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 5. Bottom-Left (240°): Mendimi Kritik */}
+                  <div className="absolute bottom-[25%] left-[6.7%] -translate-x-1/2 translate-y-1/2 pointer-events-auto">
+                    <div className="animate-atom-counter">
+                      <div className="backdrop-blur-md bg-white/95 hover:bg-emerald-50/90 border border-stone-200/90 hover:border-emerald-500/70 text-stone-800 hover:text-emerald-900 px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:shadow-lg hover:shadow-emerald-500/15 transition-all duration-300 hover:scale-105 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                        {t('aboutPage.orbitBadge5', 'Mendimi Kritik')}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 6. Top-Left (300°): Inovacioni Shoqëror */}
+                  <div className="absolute top-[25%] left-[6.7%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+                    <div className="animate-atom-counter">
+                      <div className="backdrop-blur-md bg-white/95 hover:bg-emerald-50/90 border border-stone-200/90 hover:border-emerald-500/70 text-stone-800 hover:text-emerald-900 px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:shadow-lg hover:shadow-emerald-500/15 transition-all duration-300 hover:scale-105 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                        {t('aboutPage.orbitBadge6', 'Inovacioni Shoqëror')}
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
               </div>
             </div>
 
-            {/* Value 3: Integrity & Good Governance */}
-            <div className="bg-white p-6 sm:p-7 rounded-2xl border border-stone-200 shadow-xs hover:border-emerald-600/50 hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                    <ShieldCheck className="w-6 h-6" />
-                  </div>
-                  <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">
-                    {t('aboutPage.val3Tag')}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
-                  {t('aboutPage.val3Title')}
-                </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  {t('aboutPage.val3Desc')}
+            {/* Right Flank: 3 Subject Cards on Desktop */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col gap-6 text-left">
+              {/* Art & Culture */}
+              <div className="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all shadow-2xs group">
+                <h4 className="text-sm font-bold text-stone-900 group-hover:text-emerald-800 transition-colors">
+                  {t('aboutPage.orbitBadge1', 'Arti & Kultura')}
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  {t('aboutPage.orbitDesc1')}
                 </p>
               </div>
-            </div>
 
-            {/* Value 4: Partnership & Lasting Impact */}
-            <div className="bg-white p-6 sm:p-7 rounded-2xl border border-stone-200 shadow-xs hover:border-emerald-600/50 hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                    <Globe2 className="w-6 h-6" />
-                  </div>
-                  <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">
-                    {t('aboutPage.val4Tag')}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
-                  {t('aboutPage.val4Title')}
-                </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  {t('aboutPage.val4Desc')}
+              {/* Public Space */}
+              <div className="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all shadow-2xs group">
+                <h4 className="text-sm font-bold text-stone-900 group-hover:text-emerald-800 transition-colors">
+                  {t('aboutPage.orbitBadge2', 'Hapësira Publike')}
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  {t('aboutPage.orbitDesc2')}
+                </p>
+              </div>
+
+              {/* Civic Dialogue */}
+              <div className="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all shadow-2xs group">
+                <h4 className="text-sm font-bold text-stone-900 group-hover:text-emerald-800 transition-colors">
+                  {t('aboutPage.orbitBadge3', 'Dialogu Qytetar')}
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  {t('aboutPage.orbitDesc3')}
                 </p>
               </div>
             </div>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Eye, ShieldCheck, X, AlertCircle, Lock } from 'lucide-react';
+import { Eye, ShieldCheck, X, AlertCircle, Lock } from 'lucide-react';
+import statueImg from '../assets/Statue.jpg';
+import financialReportImg from '../assets/FinancialReport.jpg';
 
 export default function OfficialDocuments() {
   const { t } = useTranslation();
@@ -13,6 +15,7 @@ export default function OfficialDocuments() {
       desc: t('documentsPage.doc1Desc'),
       file: '/documents/Statuti.pdf',
       available: true,
+      image: statueImg,
     },
     {
       id: 'financial',
@@ -20,6 +23,7 @@ export default function OfficialDocuments() {
       desc: t('documentsPage.doc2Desc'),
       file: '/documents/Raporti_Financiar.pdf',
       available: true,
+      image: financialReportImg,
     },
   ];
 
@@ -64,15 +68,19 @@ export default function OfficialDocuments() {
               key={doc.id}
               className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group relative overflow-hidden"
             >
-              <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
-                  <FileText className="w-6 h-6" />
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 mb-6">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-emerald-500/30 shadow-md shrink-0 group-hover:scale-105 group-hover:border-emerald-600 transition-all duration-300 bg-stone-100 ring-4 ring-emerald-500/10">
+                  <img
+                    src={doc.image}
+                    alt={doc.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-stone-900 text-base sm:text-lg mb-1 leading-snug group-hover:text-emerald-800 transition-colors">
+                  <h3 className="font-bold text-stone-900 text-base sm:text-lg mb-1.5 leading-snug group-hover:text-emerald-800 transition-colors">
                     {doc.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-500 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-stone-500 leading-relaxed line-clamp-3">
                     {doc.desc}
                   </p>
                 </div>
@@ -117,9 +125,13 @@ export default function OfficialDocuments() {
           >
             {/* Modal Header */}
             <div className="px-5 py-3.5 bg-stone-900 text-white flex items-center justify-between shrink-0 select-none">
-              <div className="flex items-center gap-3 min-w-0 pr-4">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                  <FileText className="w-4 h-4" />
+              <div className="flex items-center gap-3.5 min-w-0 pr-4">
+                <div className="w-10 h-10 rounded-full overflow-hidden border border-emerald-500/50 shrink-0 bg-stone-800 ring-2 ring-emerald-500/20">
+                  <img
+                    src={selectedDoc.image}
+                    alt={selectedDoc.title}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-semibold text-sm sm:text-base text-stone-100 truncate">
