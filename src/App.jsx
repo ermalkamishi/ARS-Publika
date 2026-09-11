@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './Header-Footer/Header';
 import Footer from './Header-Footer/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import SplashIntro from './components/SplashIntro';
 
 // Pages
 import Home from './pages/Home';
@@ -16,6 +17,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 function App() {
   return (
     <BrowserRouter>
+      <SplashIntro />
       <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Header />
