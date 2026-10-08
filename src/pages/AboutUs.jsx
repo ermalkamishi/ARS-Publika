@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 import {
   Target,
   Eye,
@@ -128,6 +129,11 @@ export default function AboutUs() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-800">
+      <SEO
+        title={t('nav.aboutUs')}
+        description={t('aboutPage.subtitle') || "Njihuni me misionin, vlerat, organet statutore dhe ekipin e Shoqatës Organizata për Zhvillim të Qëndrueshëm ARS PUBLIKA në Shkup."}
+        canonical="/about-us"
+      />
       
       {/* Hero Header with Project_images (1) Background */}
       <section className="relative overflow-hidden text-white py-24 sm:py-32 min-h-[460px] lg:min-h-[500px] flex items-center">

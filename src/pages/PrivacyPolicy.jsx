@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
+import SEO from '../components/SEO';
 import { privacyContent } from '../data/legalContent';
 
 export default function PrivacyPolicy() {
@@ -26,6 +27,11 @@ export default function PrivacyPolicy() {
 
   return (
     <div className="min-h-screen bg-stone-50 py-12 sm:py-20 text-stone-800">
+      <SEO
+        title={content.title || t('footer.privacy')}
+        description={content.subtitle || "Politika e privatësisë dhe mbrojtja e të dhënave personale në ARS PUBLIKA sipas ligjeve në fuqi."}
+        canonical="/privacy-policy"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}

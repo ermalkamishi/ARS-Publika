@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, ShieldCheck, X, AlertCircle, Lock } from 'lucide-react';
+import SEO from '../components/SEO';
 import statueImg from '../assets/Statue.jpg';
 import financialReportImg from '../assets/FinancialReport.jpg';
 
@@ -29,6 +30,11 @@ export default function OfficialDocuments() {
 
   return (
     <div className="min-h-screen bg-stone-50 py-16">
+      <SEO
+        title={t('nav.officialDocuments')}
+        description="Dokumentet zyrtare, statuti dhe raportet financiare transparente të Shoqatës ARS PUBLIKA."
+        canonical="/official-documents"
+      />
       {/* Print Prevention Stylesheet */}
       <style>{`
         @media print {

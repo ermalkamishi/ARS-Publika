@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 import {
   ArrowRight,
   Globe2,
@@ -267,6 +268,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-stone-50">
+      <SEO
+        title="ARS Publika | Organizatë Jo-Qeveritare dhe Aktivizëm Rinor"
+        description="Shoqata Organizata për Zhvillim të Qëndrueshëm ARS PUBLIKA është një platformë qytetare e përkushtuar për fuqizimin rinor, edukimin jo-formal, mbrojtjen e mjedisit dhe partneritetet evropiane Erasmus+."
+        canonical="/"
+      />
       {/* 1. Hero Section with Project_images (11) Background */}
       <section className="relative overflow-hidden text-white py-28 sm:py-36 min-h-[560px] lg:min-h-[620px] flex items-center">
         {/* Background Image Container with Gradient & Vignette Overlays */}

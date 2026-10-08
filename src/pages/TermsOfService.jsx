@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Scale, Building2, Mail, Phone, MapPin } from 'lucide-react';
+import SEO from '../components/SEO';
 import { termsContent } from '../data/legalContent';
 
 export default function TermsOfService() {
@@ -26,6 +27,11 @@ export default function TermsOfService() {
 
   return (
     <div className="min-h-screen bg-stone-50 py-12 sm:py-20 text-stone-800">
+      <SEO
+        title={content.title || t('footer.terms')}
+        description={content.subtitle || "Kushtet e përdorimit të faqes zyrtare të Shoqatës ARS PUBLIKA."}
+        canonical="/terms-of-service"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}

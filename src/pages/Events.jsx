@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import SEO from '../components/SEO';
 import {
   Building2,
   Globe2,
@@ -330,6 +331,11 @@ export default function Events() {
 
   return (
     <div className="min-h-screen bg-stone-50 py-12 sm:py-20 text-stone-800">
+      <SEO
+        title={t('nav.events')}
+        description="Eksploroni projektet, nismat rinore dhe bashkëpunimet evropiane Erasmus+ të zbatuara nga ARS Publika."
+        canonical="/events"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function ContactUs() {
   const { t } = useTranslation();
@@ -72,6 +73,11 @@ export default function ContactUs() {
 
   return (
     <div className="min-h-screen bg-stone-50 py-16">
+      <SEO
+        title={t('nav.contactUs')}
+        description={t('contactPage.subtitle') || "Na kontaktoni për pyetje, partneritete, shkëmbime rinore ose anëtarësim në ARS Publika."}
+        canonical="/contact-us"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight mb-4">
